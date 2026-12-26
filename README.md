@@ -1,10 +1,10 @@
-# 璀璨宝石 · GemTable
+# 璀璨宝石桌面版
 
 **一台 Windows 电脑，2、3 或 4 个人，共用一块屏幕玩《璀璨宝石》。**
 
 在家想开一局，哪怕桌上只放得下一台笔记本，也能和家人朋友围坐在一起。打开全屏，十二张公共牌、三层牌堆、贵族和宝石池都铺在眼前。大家看着同一张大牌桌，轮流用鼠标操作，不用各自盯着手机，也省去了铺牌、清点筹码和收桌的工夫。
 
-[下载同屏牌桌.exe](outputs/同屏牌桌.exe?raw=true) · [查看三人和四人牌桌](#多人同屏) · [玩法与技术说明](docs/guide.md)
+[下载璀璨宝石桌面版.exe](outputs/璀璨宝石桌面版.exe?raw=true) · [查看三人和四人牌桌](#多人同屏) · [玩法与技术说明](docs/guide.md)
 
 ![双人同屏算价示例，两位玩家分坐两侧，中央每张牌都标出可买或还差几枚](docs/screenshots/prices.png)
 
@@ -38,7 +38,7 @@
 
 ## 开始游戏
 
-1. 在 64 位 Windows 电脑上下载并运行 **同屏牌桌.exe**。需要安装 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+1. 在 64 位 Windows 电脑上下载并运行 **璀璨宝石桌面版.exe**。需要安装 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
 2. 选择人数，按座位顺序轮流操作。每回合在拿宝石、预留一张牌和购买一张牌中选一项。拿完宝石要等下个回合才能买牌。
 3. 查看自己的预留牌时，请其他玩家暂时移开视线。换人时牌会自动盖回。
 

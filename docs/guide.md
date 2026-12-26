@@ -15,7 +15,7 @@
 
 ## 构建与测试
 
-在 Windows x64、.NET Framework 4.8、PowerShell 7 环境中进入 src 目录，运行 ./build.ps1。使用 ./desktop/runtime/python.exe -B -X utf8 verify.py 检查规则。设置环境变量 GEM_TEST_N 为 2、3 或 4，然后运行 ../outputs/同屏牌桌.exe --test。检查 %LOCALAPPDATA%\GemTable 中的 check.txt 和 check.png。测试静音运行。
+在 Windows x64、.NET Framework 4.8、PowerShell 7 环境中进入 src 目录，运行 ./build.ps1。使用 ./desktop/runtime/python.exe -B -X utf8 verify.py 检查规则。设置环境变量 GEM_TEST_N 为 2、3 或 4，然后运行 ../outputs/璀璨宝石桌面版.exe --test。检查 %LOCALAPPDATA%\GemTable 中的 check.txt 和 check.png。测试静音运行。
 
 使用 [Srivar-Burla/splendor](https://github.com/Srivar-Burla/splendor) 的 MIT 代码，附原许可。项目为非官方桌面适配，插画和音效为生成素材。内含 Python 3.13.12 嵌入版、WebView2 SDK 1.0.2903.40 及其许可。桌面端仅监听本机随机端口，首次启动解包到 %LOCALAPPDATA%\GemTable。
 盘面价格说明：当前玩家由金色回合条和绿色「行动中」标记。卡牌「原价」是基础费用，「应付」是扣除已购卡折扣的费用。差额已计手中宝石和黄金。预留牌盖住时只提示差额，点击查看两行价格。
