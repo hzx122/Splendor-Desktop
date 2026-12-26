@@ -1,5 +1,5 @@
 document.removeEventListener('DOMContentLoaded',init);
-document.title='璀璨宝石 · 双人同屏';
+document.title='璀璨宝石 · 同屏牌桌';
 const request=api;
 let views=[], seats=JSON.parse(localStorage.getItem('sharedSeats')||'[]');
 const style=document.createElement('style');
@@ -22,8 +22,8 @@ function fitBoard(){
  const board=document.querySelector('.game');
  if(!board)return;
  board.style.zoom=1;
- board.style.width='1306px';board.style.margin='0 auto';
- board.style.zoom=Math.min(innerWidth/1310,innerHeight/Math.max(board.scrollHeight+6,680));
+ board.style.width='1386px';board.style.margin='0 auto';
+ board.style.zoom=Math.min(innerWidth/1390,innerHeight/Math.max(board.scrollHeight+6,680));
 }
 window.addEventListener('resize',fitBoard);
 const baseRender=render;
@@ -35,7 +35,7 @@ function seatView(v){
 }
 gameScreen=function(){
  const g=S.data.game;
- return '<div class="game"><header class="topbar"><span class="brand-word">璀璨宝石</span><span class="turn-pill mine">'+(g.finished?'对局结束':'轮到 '+esc(S.name))+'</span><button class="btn ghost" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button><button class="btn ghost" data-action="stop-server">结束对局</button></header><div class="layout">'+seatView(views[0])+'<main class="table" id="main">'+noblesRow(g).replace('Noble patrons','贵族').replace('3 prestige each','每位 3 分')+cardRows(g,!g.finished&&!g.pendingNoble).replaceAll('Reserve blind','盲抽预留')+bankRow(g).replace('Take gems','拿取宝石')+'</main>'+seatView(views[1])+'</div></div>';
+ return '<div class="game"><header class="topbar"><span class="brand-word">璀璨宝石</span><span class="turn-pill mine">'+(g.finished?'对局结束':'当前回合 · '+esc(S.name))+'</span><button class="btn ghost" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button><button class="btn ghost" data-action="stop-server">结束对局</button></header><div class="layout">'+seatView(views[0])+'<main class="table" id="main">'+noblesRow(g).replace('Noble patrons','贵族').replace('3 prestige each','每位 3 分')+cardRows(g,!g.finished&&!g.pendingNoble).replaceAll('Reserve blind','盲抽预留')+bankRow(g).replace('Take gems','拿取宝石')+'</main>'+seatView(views[1])+'</div></div>';
 };
 async function syncViews(){
  views=await Promise.all(seats.map(async t=>(await request('/api/state?token='+encodeURIComponent(t))).state));
@@ -51,10 +51,10 @@ api=async function(path,body){
  if(path==='/api/action'||path==='/api/play-again')await syncViews();
  return result;
 };
-async function beginShared(){
+async function beginShared(count=2){
  try{
-   for(let i=0;i<2;i++){
-     const r=await request('/api/join',{token:seats[i]||'',name:'玩家'+(i?'二':'一')});
+   for(let i=0;i<count;i++){
+     const r=await request('/api/join',{token:seats[i]||'',name:'玩家'+'一二三四'[i]});
      seats[i]=r.token;localStorage.setItem('sharedSeats',JSON.stringify(seats));
    }
    const d=await request('/api/state?token='+seats[0]);
@@ -62,7 +62,7 @@ async function beginShared(){
    await syncViews();render();
  }catch(e){document.querySelector('#app').textContent='无法开局，请刷新页面。'+e.message;}
 }
-beginShared();
+
 Object.assign(GEM_LABEL,{diamond:'钻石',sapphire:'蓝宝石',emerald:'绿宝石',ruby:'红宝石',onyx:'玛瑙',gold:'黄金'});
 const dialogOriginal=modalHTML;
 modalHTML=function(){
@@ -85,6 +85,4 @@ const oldCard=cardHTML, oldNoble=nobleHTML;
 cardHTML=(c,o)=>c?oldCard(c,o).replace('<button ','<button style="--x:'+GEMS.indexOf(c.bonus)*25+'%;--y:'+((c.tier-1)*33.333)+'%" '):oldCard(c,o);
 nobleHTML=n=>oldNoble(n).replace('class="noble"','class="noble" style="--x:'+((S.data?.game?.nobles?.findIndex(a=>a.id===n.id)??0)*25)+'%;--y:100%"');
 const skin=document.createElement('link');skin.rel='stylesheet';skin.href='/static/desk.css';skin.onload=fitBoard;document.head.append(skin);
-document.addEventListener('click',e=>{
- if(!S.busy&&!S.modal&&S.data?.game&&!S.data.game.finished&&e.target.closest('.bank-token:not(.empty)'))document.querySelector('.seat.now [data-action="take-gems"]:enabled')?.click();
-});
+

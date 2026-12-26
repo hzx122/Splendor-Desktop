@@ -2,7 +2,7 @@
 (() => {
  const tracks=[['01','咏叹调'],['08','第 7 变奏 · 吉格舞曲'],['14','第 13 变奏'],['20','第 19 变奏']];
  const audio=new Audio();
- const [initial,volume,enabled,repeat]=window.deskPrefs||[0,28,1,0];
+ const [initial,volume,enabled,repeat]=window.deskPrefs||[0,14,1,0];
  let index=initial, playing=!!enabled;
  audio.loop=!!repeat; audio.volume=volume/100;
  const bar=document.createElement('div'); bar.className='bgm';
@@ -31,7 +31,9 @@
  bar.querySelector('#next').onclick=()=>{playing=true;choose((index+1)%tracks.length)};
  audio.onended=()=>{if(!audio.loop)choose((index+1)%tracks.length)};
  mode.onclick=()=>{audio.loop=!audio.loop;update()};
- slider.oninput=()=>{audio.volume=slider.value/100;update()};
+ let duck=false;
+ window.duckMusic=active=>{duck=active;audio.volume=slider.value/100*(duck?.27:1)};
+ slider.oninput=()=>{window.duckMusic(duck);update()};
  const draw=render;
  render=function(){draw();document.querySelector('.topbar .turn-pill')?.after(bar);fitBoard()};
  if(window.musicTest)audio.muted=true;

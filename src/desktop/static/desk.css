@@ -46,3 +46,61 @@ body{background:radial-gradient(ellipse at center,#0000,#06030399),repeating-lin
 .bgm button{min-width:30px}.bgm select{width:158px}.bgm option{background:#332217;color:#ffebc4}
 .bgm button:hover,.bgm select:hover{color:white;background:#93633866;border-radius:8px}
 .bgm input{width:88px;accent-color:#dfbb78;cursor:pointer}
+
+.welcome{text-align:center;padding:36px 55px;color:#ffebbf;border:2px solid #ae854a;border-radius:18px;background:radial-gradient(ellipse at center,#22574b,#0b2b25);box-shadow:inset 0 0 0 6px #123a32,inset 0 0 0 7px #a27d45,0 20px 40px #0008;max-width:96vw}
+.welcome h1{font: bold 52px KaiTi,serif;letter-spacing:10px;margin:22px 0}.welcome small{color:#ccba95}
+.welcome button,.guide button,.refund button,.wild button{cursor:pointer;padding:7px 14px;border-radius:7px;border:1px solid #a28251;background:#32211b;color:#ffebbd}
+.welcome section button{margin:2px 7px;padding:12px 30px;background:linear-gradient(#ffe7b9,#d5a562);color:#342518;font-size:21px;font-weight:bold}
+.welcome .quit{background:transparent;margin-top:20px}
+.welcome button:hover,.guide button:hover{filter:brightness(1.2)}
+.portraits{display:flex;justify-content:center;gap:4px}.portraits i{border-radius:7px;border:2px solid #debb7c;background:url(art.png) 0 100%/500% 400%;width:91px;height:114px;transform:rotate(-10deg) translateY(8px);box-shadow:0 5px 12px #0008}.portraits i+i{transform:none}.portraits i:last-child{transform:rotate(10deg) translateY(8px)}
+.guide{display:flex;align-items:center;justify-content:center;gap:10px;color:#ffe6ba;font-size:16px}.guide button{padding:3px 9px;font-size:14px}.guide button[aria-pressed=false]{opacity:.65}
+.roster{max-height:795px;overflow:auto;color:#ffebc6;padding-right:3px}.roster h2{font-size:20px;display:flex;justify-content:space-between;align-items:center;margin:6px}.roster small{font-size:14px;font-weight:400}
+.roster article{margin:10px 0;padding:13px;border:2px solid #9e7f51;border-radius:10px;background:linear-gradient(130deg,#fbe9c6,#dbb57b);color:#40260d}
+.roster article.active{border-color:#ffd974;background:#17483d;color:#ffebbc}
+.roster button[data-expand]{border:0;background:transparent;width:100%;color:inherit;font-size:18px;display:flex;justify-content:space-between;cursor:pointer;padding:2px}
+.totals{display:flex;gap:10px;margin:12px 0}.public{margin-top:10px;border-top:1px solid #976f42}.public p{margin:6px 0}.public .bonus-pill{display:inline-flex;padding:2px;gap:2px;margin-right:6px}.public .card{margin:3px}
+.backcard,.paperflight{border:2px solid #d3ac67;border-radius:6px;background:repeating-linear-gradient(45deg,#133d3a 0 4px,#1d4b46 4px 6px);color:#ffe4a4;width:64px;height:82px}
+.backcard:enabled{cursor:pointer}.flight{position:fixed;pointer-events:none;z-index:120;display:grid;place-items:center;box-shadow:0 6px 11px #0009;font-size:28px}.flight:not(.paperflight){width:32px;height:32px;border-radius:50%;border:3px double #efcf89}
+.refund{display:grid;grid-template-columns:32px 1fr 48px 35px 48px;text-align:center;align-items:center;margin:7px}.wild{font-size:14px;text-align:center}.wild button{padding:5px;margin:3px}
+.game .noble-row{gap:14px}.game .old{display:none}
+
+.seat.now{position:relative}.cover{border:1px solid #98673c;position:absolute;right:18px;top:92px;background:#fbedd1;color:#523315;border-radius:6px;font-size:13px;cursor:pointer;z-index:2}.public .bonus-pill{background:#ffedc5;color:#321d0d}.game .seat.now:has(.cover) .cover{top:4px}.modal .wild button:disabled,.refund button:disabled{opacity:.42}.game .noble-row{flex-wrap:nowrap}
+.game .layout{grid-template-columns:300px 730px 300px;width:1386px}
+.game .topbar .turn-pill.mine{font:bold 23px "Microsoft YaHei UI";letter-spacing:1px;color:#2f1c06;background:linear-gradient(#fff0bc,#ebb658);border:2px solid #ffecac;box-shadow:0 2px 13px #ffbf503d;padding:6px 24px}
+.game .seat.now .me-head{background:linear-gradient(110deg,#094437,#166352);margin:-12px -12px 10px;padding:12px 14px;align-items:center;border-radius:7px}
+.game .seat.now .me-name,.game .seat.now .me-points,.game .seat.now .pts-label{color:#ffeab6}
+.game .seat.now .me-name:before{content:'▶ ';color:#ffcf70;font-size:17px}
+.game .seat.now .me-name:after{content:' 行动中';font-size:14px;letter-spacing:0;color:#ffeab6}
+.game .seat.now:has(.cover) .cover{top:auto;right:16px;margin-top:77px}
+.game .seat.now{border-color:#ffd476;box-shadow:0 0 0 2px #b27726,0 0 32px #ffba57aa}
+.game .table .priced{width:128px;height:149px;border:2px solid #d9b676;display:block}
+.game .priced .quote{position:absolute;bottom:0;left:0;right:0;background:#191510ed;display:grid;padding:2px 3px 3px;gap:2px;border-top:1px solid #d4ae64}
+.game .priced .quote-line{display:flex;align-items:center;gap:2px;font:14px/1 "Microsoft YaHei UI";color:#e1cbad}
+.game .priced .quote-line>span{width:30px;flex-shrink:0}
+.game .priced .quote-line:last-child{font-weight:bold;color:#ffedba}
+.game .price-dot{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #ffedc699;font:bold 15px/1 Arial}
+.game .priced .quote-line:first-child .price-dot{font-size:13px;opacity:.85}
+.game .price-dot.covered{background:#423c34;color:#eadfc9;border:1px dashed #92816e}
+.game .priced .buy-state{position:absolute;left:0;bottom:48px;color:white;background:#1c120dd9;font:bold 14px/1.4 "Microsoft YaHei UI";padding:1px 7px;border-radius:0 6px 0 0}
+.game .priced.ready,.game .closed-reserve.ready{border-color:#74f6bd;box-shadow:0 0 0 1px #104431,0 0 8px #40eea869}
+.game .priced.ready .buy-state,.game .closed-reserve.ready b{background:#08604a;color:#d7ffe9}
+.game .mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.game .mini-cards .empty-note{grid-column:1/-1}
+.game .mini-cards .backcard{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px}
+.game .closed-reserve b{padding:2px 5px;background:#201a13;border-radius:4px;font-size:14px}
+.game .mini-cards .priced{width:100%;height:106px;display:block}
+.game .mini-cards .priced .quote{padding:2px;gap:1px}
+.game .mini-cards .quote-line{gap:1px;font-size:11px}
+.game .mini-cards .quote-line>span{width:12px;font-size:0}
+.game .mini-cards .quote-line>span:before{content:'原';font-size:11px}
+.game .mini-cards .quote-line:last-child>span:before{content:'付'}
+.game .mini-cards .quote-line .price-dot,.game .mini-cards .priced .quote-line:first-child .price-dot{width:14px;height:15px;font-size:11px}
+.game .mini-cards .priced .buy-state{bottom:36px;font-size:13px}
+.quote-note{color:#59401b;font-weight:bold;font-size:15px;text-align:center}
+.game .deck-btn{width:83px}
+.hide-hand{float:right;border-radius:5px;border:1px solid #856335;background:#fff4d8;color:#54341c;font-size:13px;cursor:pointer;padding:0 8px}
+
+.announcer{display:flex;align-items:center;gap:6px;border-left:1px solid #99754f;padding-left:12px;color:#f7dfac;font-size:15px}
+.announcer select{background:#30211b;color:#ffe6b7;padding:3px;border-radius:5px;border:1px solid #a28251}
+.announcer input{accent-color:#dfbb78;width:82px;cursor:pointer}

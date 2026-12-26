@@ -47,11 +47,11 @@ async function stopServer() {
 function toggleColor(color) {
   const i = S.selection.indexOf(color);
   if (i >= 0) {
-    S.selection.splice(i, 1);
+    S.selection.splice(i, 1); window.voiceHint?.('unpick');
   } else if (S.selection.length < 3) {
-    S.selection.push(color);
+    S.selection.push(color);window.voiceHint?.('sel'+GEMS.indexOf(color));
   } else {
-    toast('You can select at most 3 colors.');
+    window.voiceHint?.('limit');toast('最多只能选三种颜色。');
   }
   render();
 }
@@ -68,7 +68,7 @@ function openCard(cardId, source) {
     }
   }
   if (!card) return;
-  S.modal = { type: 'card', card, source };
+  S.modal = { type: 'card', card, source };window.announceCard?.(card,source);
   render();
 }
 
@@ -134,7 +134,7 @@ document.addEventListener('click', (e) => {
     case 'leave':
       leaveGame();
       break;
-    case 'take-gems':
+    case 'take-gems': window.voiceHint?.('pick');
       S.selection = [];
       S.modal = { type: 'gems' };
       render();
@@ -162,7 +162,7 @@ document.addEventListener('click', (e) => {
     case 'reserve':
       sendAction({ type: 'reserve', card: Number(el.dataset.card) });
       break;
-    case 'reserve-blind':
+    case 'reserve-blind': window.voiceHint?.('blindPeek');
       S.modal = { type: 'reserve-blind', tier: Number(el.dataset.tier) };
       render();
       break;
@@ -175,7 +175,7 @@ document.addEventListener('click', (e) => {
     case 'skip':
       post('/api/skip');
       break;
-    case 'stop-server':
+    case 'stop-server': window.voiceHint?.('exit');
       S.modal = { type: 'stop-server' };
       render();
       break;
@@ -204,7 +204,7 @@ document.addEventListener('click', (e) => {
     case 'open-lobby':
       post('/api/open-lobby');
       break;
-    case 'close-modal':
+    case 'close-modal': window.voiceHint?.('cancel');
       S.modal = null;
       S.selection = [];
       render();

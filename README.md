@@ -1,15 +1,47 @@
-# GemTable 双人牌桌
+# 璀璨宝石 · GemTable
 
-在 Windows x64 上运行 [双人牌桌.exe](outputs/双人牌桌.exe)。需要 Microsoft Edge WebView2 Runtime，启动后自动全屏，Esc 返回窗口。左、右玩家共用鼠标，预留牌公开。退出时对局结束。
+**一台 Windows 电脑，2、3 或 4 个人，共用一块屏幕玩《璀璨宝石》。**
 
-![实机画面](outputs/牌桌预览.png)
+在家想开一局，哪怕桌上只放得下一台笔记本，也能和家人朋友围坐在一起。打开全屏，十二张公共牌、三层牌堆、贵族和宝石池都铺在眼前。大家看着同一张大牌桌，轮流用鼠标操作，不用各自盯着手机，也省去了铺牌、清点筹码和收桌的工夫。
 
-## 音乐
-顶部可以选曲、播放、暂停、切换下一首、切换单曲与列表循环、调整音量。四段录音均可离线播放。设置保存在本机的 %LOCALAPPDATA%\GemTable\music.txt。
+[下载同屏牌桌.exe](outputs/同屏牌桌.exe?raw=true) · [查看三人和四人牌桌](#多人同屏) · [玩法与技术说明](docs/guide.md)
 
-曲目来自 Kimiko Ishizaka 演奏的 [Open Goldberg Variations](https://commons.wikimedia.org/wiki/Category:Open_Goldberg_Variations)，巴赫 BWV 988，咏叹调及第 7、13、19 变奏。[逐曲来源与 CC0 声明](src/desktop/MUSIC.txt)。
+![双人同屏算价示例，两位玩家分坐两侧，中央每张牌都标出可买或还差几枚](docs/screenshots/prices.png)
 
-## 构建与测试
-在 Windows x64、.NET Framework 4.8、PowerShell 7 环境中进入 src 目录，运行 ./build.ps1。然后运行 ../outputs/双人牌桌.exe --test。检查 %LOCALAPPDATA%\GemTable 中的 check.txt 和 check.png。测试以静音模式运行，验证播放进度、切歌、暂停、循环、回合切换与窗口切换。
+## 轮到你，一眼看清能买哪张牌
 
-使用 [Srivar-Burla/splendor](https://github.com/Srivar-Burla/splendor) 的 MIT 代码，附原许可。项目为非官方同屏桌面适配，插画为原创生成素材。内含 Python 3.13.12 嵌入版、WebView2 SDK 1.0.2903.40 及其许可。桌面端仅监听本机随机端口，首次启动解包到 %LOCALAPPDATA%\GemTable。
+上图轮到玩家一。中间一排最左边的牌已经**可买**，紧挨着的那张还**差 2 枚**。你可以直接决定现在买左边那张，还是先拿宝石，为下一回合做准备。
+
+- **看自己的购买力**。玩家区按颜色列出手里的宝石、已购卡提供的永久折扣和合计购买力。黄金单独显示，可以补任意颜色的缺口。
+- **看每张牌的两行价格**。「原价」是牌上印的费用，「应付」是扣掉永久折扣后，这次真正要付的数量。
+- **看还差多少**。牌桌再把手里的宝石和黄金算进去，标出「可买」或「差几枚」。预留牌也会显示差额，点开就能看明细。
+
+换人后，整桌价格会按新玩家的购买力重新计算。大家可以把时间花在选牌和判断对手下一步上。
+
+## 多人同屏
+
+双人局分坐画面两侧。三人和四人局把玩家名单收在左侧，点名字就能展开详情，右侧始终显示当前玩家，中间留给公共牌桌。
+
+<details>
+<summary>查看三人牌桌</summary>
+
+![三人局的玩家列表和公共牌桌](docs/screenshots/3.png)
+
+</details>
+
+<details>
+<summary>查看四人牌桌</summary>
+
+![四人局展开一号玩家详情](docs/screenshots/4.png)
+
+</details>
+
+## 开始游戏
+
+1. 在 64 位 Windows 电脑上下载并运行 **同屏牌桌.exe**。需要安装 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+2. 选择人数，按座位顺序轮流操作。每回合在拿宝石、预留一张牌和购买一张牌中选一项。拿完宝石要等下个回合才能买牌。
+3. 查看自己的预留牌时，请其他玩家暂时移开视线。换人时牌会自动盖回。
+
+游戏可以离线玩。顶部可调音乐、音效和中文旁白，默认使用精简播报。按 Esc 退出全屏，关闭游戏会结束本局。
+
+本项目是《璀璨宝石》的非官方同屏桌面版。[开源许可](LICENSE) · [素材来源与构建说明](docs/guide.md)

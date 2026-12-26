@@ -50,7 +50,7 @@ class Game:
         self.rng.shuffle(noble_ids)
         self.nobles = noble_ids[: self.n + 1]
 
-        self.turn = self.rng.randrange(self.n)
+        self.turn = 0
         self.first_player = self.turn
         self.final_round = False
         self.pending_noble = None
@@ -90,6 +90,30 @@ class Game:
             raise GameError("It's not your turn.")
 
         kind = action.get("type")
+        # Validate the complete draw and return before changing the table.
+        returned = action.get("returns", [])
+        if not isinstance(returned, list):
+            raise GameError("请选择退还的宝石")
+        held = dict(self.players[player_index]["tokens"])
+        incoming = []
+        if kind == "take3":
+            incoming = action.get("colors", [])
+            if not isinstance(incoming, list):
+                raise GameError("请选择宝石")
+        elif kind == "take2":
+            incoming = [action.get("color")] * 2
+        elif kind == "reserve" and self.bank["gold"]:
+            incoming = ["gold"]
+        for c in incoming:
+            if c not in [*COLORS, "gold"]:
+                raise GameError("颜色无效")
+            held[c] += 1
+        if len(returned) != max(0, sum(held.values())-10):
+            raise GameError("请退还超出 10 枚的部分")
+        for c in returned:
+            if c not in [*COLORS, "gold"] or held[c] < 1:
+                raise GameError("无法退还该宝石")
+            held[c] -= 1
         if kind == "take3":
             self._take3(player_index, action)
         elif kind == "take2":
@@ -103,6 +127,9 @@ class Game:
         else:
             raise GameError("Unknown action.")
 
+        for c in returned:
+            self.players[player_index]["tokens"][c] -= 1
+            self.bank[c] += 1
         self._resolve_nobles(player_index)
         if self.pending_noble is None:
             self._end_turn()
@@ -122,6 +149,8 @@ class Game:
         colors = action.get("colors") or []
         if not isinstance(colors, list) or not (1 <= len(colors) <= 3):
             raise GameError("Choose 1 to 3 different colors.")
+        if sum(self.bank[c]>0 for c in COLORS)>=3 and len(colors)!=3:
+            raise GameError("请拿三种不同颜色的宝石")
         if len(set(colors)) != len(colors):
             raise GameError("The colors must all be different.")
         for c in colors:
@@ -129,8 +158,6 @@ class Game:
                 raise GameError("Unknown gem color.")
             if self.bank[c] < 1:
                 raise GameError(f"No {c} tokens left in the bank.")
-        if token_total(p) + len(colors) > 10:
-            raise GameError("You can only hold 10 tokens. Buy a card or take fewer.")
         for c in colors:
             self.bank[c] -= 1
             p["tokens"][c] += 1
@@ -143,8 +170,6 @@ class Game:
             raise GameError("Unknown gem color.")
         if self.bank[c] < 4:
             raise GameError(f"You can only take 2 {c} if at least 4 are in the bank.")
-        if token_total(p) + 2 > 10:
-            raise GameError("You can only hold 10 tokens. Buy a card or take fewer.")
         self.bank[c] -= 2
         p["tokens"][c] += 2
         self._log(f"{p['name']} took 2 {c}.")
@@ -176,7 +201,7 @@ class Game:
 
         p["reserved"].append(cid)
         got_gold = False
-        if self.bank["gold"] > 0 and token_total(p) < 10:
+        if self.bank["gold"] > 0:
             self.bank["gold"] -= 1
             p["tokens"]["gold"] += 1
             got_gold = True
@@ -210,6 +235,11 @@ class Game:
         if payment is None:
             raise GameError("You don't have enough gems to buy that card.")
 
+        for c in action.get("wild", []):
+            if c not in COLORS or not payment["tokens"][c] or payment["gold"] >= p["tokens"]["gold"]:
+                raise GameError("黄金无法替代该宝石")
+            payment["tokens"][c] -= 1
+            payment["gold"] += 1
         for c, amount in payment["tokens"].items():
             p["tokens"][c] -= amount
             self.bank[c] += amount
@@ -251,7 +281,7 @@ class Game:
         p = self.players[index]
         total = token_total(p)
 
-        if total < 10 and any(self.bank[c] > 0 for c in COLORS):
+        if any(self.bank[c] > 0 for c in COLORS):
             return True
         if total <= 8 and any(self.bank[c] >= 4 for c in COLORS):
             return True
@@ -337,13 +367,13 @@ class Game:
                     "nobles": len(p["nobles"]),
                 }
             )
-        rows.sort(key=lambda r: (-r["points"], r["cards"], r["reserved"]))
+        rows.sort(key=lambda r: (-r["points"], r["cards"]))
         best = rows[0]
         winners = [
             r
             for r in rows
-            if (r["points"], r["cards"], r["reserved"])
-            == (best["points"], best["cards"], best["reserved"])
+            if (r["points"], r["cards"])
+            == (best["points"], best["cards"])
         ]
         self.scores = rows
         self.winner = {

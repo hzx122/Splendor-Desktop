@@ -96,7 +96,7 @@ function mePanel(g, myTurn, pendingMe) {
     + tokenPill('gold', me.tokens.gold);
   const bonuses = GEMS.map((c) => bonusPill(c, me.bonuses[c])).join('');
   const buyingPower = GEMS.map((c) => buyingPowerPill(c, me.tokens[c] + me.bonuses[c])).join('');
-  const reserved = me.reserved.length
+  const reserved = me.reserved.length && (!mePlayer.isYou || !myTurn || !peek) ? me.reserved.map(c=>closedReserve(c,me,myTurn && !pendingMe)).join("") : me.reserved.length
     ? me.reserved.map((c) => cardHTML(c, {
         source: 'reserved', mini: true, disabled: !myTurn || pendingMe,
       })).join('')
@@ -147,7 +147,7 @@ function mePanel(g, myTurn, pendingMe) {
         : ''}
     </div>
     <div class="me-section">
-      <h3>Reserved <span class="count">${me.reserved.length}/3</span></h3>
+      <h3>Reserved <span class="count">${me.reserved.length}/3</span>${myTurn && peek ? '<button class="hide-hand" data-peek="1">盖回</button>' : ""}</h3>
       <div class="mini-cards">${reserved}</div>
     </div>
     <div class="me-section">
@@ -242,9 +242,9 @@ function gemsModal() {
     return `<div class="gem-choice ${selected ? 'selected' : ''}">
       <span class="gem-dot gem-${c}" aria-hidden="true"></span>
       <span class="gc-name">${GEM_LABEL[c]}</span>
-      <span class="gc-count">${count} left</span>
+      <span class="gc-count">${count} 枚</span>
       <button class="gc-btn ${selected ? 'on' : ''}" data-action="toggle-color"
-        data-color="${c}" ${count === 0 ? 'disabled' : ''}>${selected ? 'Selected' : 'Select'}</button>
+        data-color="${c}" ${count === 0 ? 'disabled' : ''}>${selected ? '已选' : '选择'}</button>
       <button class="gc-btn" data-action="take2" data-color="${c}"
         ${count < 4 ? 'disabled' : ''}>Take 2</button>
     </div>`;
@@ -260,7 +260,7 @@ function gemsModal() {
       <p class="modal-sub">Select up to 3 different colors, or take 2 of one color.</p>
       <div class="gem-grid">${rows}</div>
       <div class="modal-actions">
-        <button class="btn" data-action="confirm-take3" ${n < 1 || n > 3 ? 'disabled' : ''}>
+        <button class="btn" data-action="confirm-take3" ${n < 1 || n > 3 || (GEMS.filter(c=>g.bank[c]>0).length>=3 && n!==3) ? 'disabled' : ''}>
           Take ${n || 0} different
         </button>
         <button class="btn ghost" data-action="close-modal">Cancel</button>
@@ -278,7 +278,7 @@ function nobleModal(m) {
   return `<div class="modal-backdrop">
     <div class="modal paper" data-stop="1">
       <h2>Choose a noble</h2>
-      <p class="modal-sub">You qualify for more than one. Pick one visitor.</p>
+      <p class="modal-sub">本回合只能接待一位，请选一位贵族。</p>
       <div class="gem-grid">${options}</div>
     </div>
   </div>`;
@@ -328,11 +328,11 @@ function cardModal(m) {
           ${!myTurn || !affordable ? 'disabled' : ''}>Buy</button>
         ${m.source === 'board'
           ? `<button class="btn ghost" data-action="reserve" data-card="${card.id}"
-              ${!myTurn || !canReserve ? 'disabled' : ''}>Reserve <span class="mini-coin gem-gold">+1</span></button>`
+              ${!myTurn || !canReserve ? 'disabled' : ''}>Reserve ${g.bank.gold ? '<span class="mini-coin gem-gold">+1</span>' : ""}</button>`
           : ''}
         <button class="btn ghost" data-action="close-modal">Cancel</button>
       </div>
-      ${!affordable ? '<p class="hint">You do not have enough gems for this card yet.</p>' : ''}
+      ${!affordable ? '<p class="hint">购买力不足。可先预留，之后再购买。</p>' : ''}
     </div>
   </div>`;
 }
@@ -394,4 +394,6 @@ function canAfford(card, me) {
   }
   return gold >= 0;
 }
+
+
 

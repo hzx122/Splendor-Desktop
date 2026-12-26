@@ -5,5 +5,6 @@ if($LASTEXITCODE){throw 'build'}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip="$pwd\payload-$([Guid]::NewGuid()).zip"
 [IO.Compression.ZipFile]::CreateFromDirectory("$pwd\desktop",$zip)
-& $csc /nologo /target:winexe /platform:x64 /out:../outputs/双人牌桌.exe /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/resource:$zip,payload" bootstrap.cs
+& $csc /nologo /target:winexe /platform:x64 /out:../outputs/同屏牌桌.exe /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/resource:$zip,payload" bootstrap.cs
 if($LASTEXITCODE){throw 'pack'}
+
