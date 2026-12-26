@@ -1,0 +1,48 @@
+body{background:radial-gradient(ellipse at center,#0000,#06030399),repeating-linear-gradient(3deg,#ffffff04 0 1px,#12070009 2px 5px),repeating-linear-gradient(178deg,#41251b,#502e20 7px,#482619 11px,#371d14 14px);font-family:"Microsoft YaHei UI",sans-serif}
+#app{min-height:100dvh;display:grid;place-items:center}
+.game .table{background:radial-gradient(ellipse at center,#28645180,#001a18a0),repeating-linear-gradient(45deg,#174839 0 1px,#184637 1px 3px);border:2px solid #ae854a;box-shadow:inset 0 0 24px #001912,0 5px 24px #180901;border-radius:16px}
+.game .topbar{background:linear-gradient(90deg,transparent,#180e09a8,transparent);border:0;gap:20px}
+.brand-word{color:#ffe4ae;letter-spacing:6px;font-family:STKaiti,KaiTi,serif;font-size:26px;font-weight:bold}
+.game .turn-pill{background:#174438;color:#ffe6ac;border:1px solid #cda053;border-radius:22px;padding:5px 30px}
+.game .me-panel{border-radius:10px;background:radial-gradient(ellipse at center,#fff3d8,#e8c997);box-shadow:inset 0 0 0 3px #f5dcad,inset 0 0 0 4px #ab8145, inset 0 0 34px #91622a60,0 10px 18px #14060388;padding:18px}
+.seat{border-radius:14px}.seat.now{box-shadow:0 0 25px #ffb93d99}
+.game .me-name{color:#623919;letter-spacing:3px}.seat.now .me-name:before{content:'◆ ';color:#a76617}
+.me-section h3,.section-head h2{font-size:14px;letter-spacing:2px}.section-head{margin-bottom:5px}
+.noble-row,.coin-row{justify-content:center;padding:0;gap:22px}
+.card:not(.empty),.noble{isolation:isolate;overflow:hidden;border:2px solid #edd19a;background:#291709;box-shadow:0 2px 0 #85623f,1px 5px 8px #020d0bbb;border-radius:7px}
+.card:not(.empty):before,.noble:before{content:"";position:absolute;inset:0;width:100%;height:100%;clip-path:none;opacity:1;z-index:-1;background:linear-gradient(#160f0b63,transparent 30%,transparent 59%,#170c05af),url(art.png) var(--x) var(--y)/500% 400%;box-shadow:inset 0 0 0 2px #47311280}
+.card:not(.mini){width:106px;height:134px}
+.card-top,.card-no,.noble-name,.noble-seal,.tier-word{display:none}
+.card .card-middle{position:absolute;inset:4px 4px auto;height:30px}
+.card .card-bottom{position:absolute;inset:auto 4px 5px}
+.card .card-points,.noble .noble-pts{font: bold 29px/1 Georgia;color:white;text-shadow:0 2px 4px black,0 0 3px black}
+.card .card-bonus{width:30px;height:28px;border:none;border-radius:0;clip-path:polygon(25% 0,75% 0,100% 36%,50% 100%,0 36%);background:conic-gradient(from 25deg at 50% 37%,var(--gem),white 15%,var(--gem-2) 16%,var(--gem) 35%,var(--gem-2) 36%,var(--gem) 62%,#fffa 63%,var(--gem-2) 70%,var(--gem),white);transform:none}
+.card-middle{filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 1px white)}
+.card .card-cost{gap:2px}.card .cost,.noble .req{border:1px solid #e6d2a9;box-shadow:0 1px 3px black;font-size:14px;width:21px;height:21px}
+.noble-row .noble{width:94px;height:108px}.noble .noble-pts{position:absolute;top:4px;left:7px}.noble .noble-req{position:absolute;bottom:6px;left:5px;right:5px;justify-content:center}
+.game .shelf{justify-content:space-evenly;gap:6px;padding:5px 1px}
+.deck-btn{border:2px solid #c9a86f;box-shadow:2px 2px #38261a,3px 3px #d1b581,4px 4px #35251a,5px 5px #c2a971;background:repeating-linear-gradient(45deg,#0000 0 6px,#ffe6a311 6px 7px),#223748;color:#ffe3ac}
+.row:first-child .deck-btn{background-color:#633339}.row:last-child .deck-btn{background-color:#18544a}
+.coin{border:2px solid #c8a875;outline:1px solid #20150a;box-shadow:0 4px 0 var(--gem-2),0 6px 8px #0009,inset 0 0 0 3px #0003,inset 0 0 0 5px #fffa,inset 0 0 0 7px #0003}.bt-label{font-size:12px;margin-top:3px}
+.me-panel .bonus-row,.me-panel .token-row{justify-content:space-between}
+.game .me-actions .btn{background:linear-gradient(#22604e,#123d34);color:#ffedbf;border:1px solid #815d2a;font-size:16px}
+.game .me-panel .bonus-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.game .bonus-pill{padding:4px 2px;gap:3px;justify-content:center;font-size:14px}
+.game .token-dot{width:29px;height:29px;font-size:14px;border:1px solid #5d4025;box-shadow:inset 0 0 0 2px #fff6,0 2px 3px #39200655}
+.game .me-section{margin-top:18px}.game .me-head{padding:10px 0 16px}.game .me-points{font-size:36px}
+.game .me-section h3{margin-bottom:10px}
+.game .me-panel{min-height:605px}.game .me-name{font-size:24px}
+.game .me-actions{margin-top:22px}.game .me-actions .btn{min-height:50px}
+.game .empty-note{font-size:14px;color:#806643}
+.game .mini .card-cost{gap:1px}.game .mini .cost{font-size:10px;width:16px;height:16px}
+.game .mini .card-points{font-size:20px}.game .mini .card-bonus{width:20px;height:19px}
+.game .section-note,.game .bt-label{font-size:13px;color:#d7caa8}
+.game .bank-token:not(.empty){cursor:pointer}
+.game .bank-token:not(.empty):hover .coin{transform:translateY(-3px)}
+.game .topbar{gap:16px}
+.game .topbar .btn{margin-left:0}
+.bgm{display:flex;gap:6px;align-items:center;padding:4px 9px;border:1px solid #9c794a88;border-radius:24px;background:#19120ec9}
+.bgm button,.bgm select{background:none;color:#ffe6b7;font:15px "Microsoft YaHei UI";padding:4px;cursor:pointer;border:0}
+.bgm button{min-width:30px}.bgm select{width:158px}.bgm option{background:#332217;color:#ffebc4}
+.bgm button:hover,.bgm select:hover{color:white;background:#93633866;border-radius:8px}
+.bgm input{width:88px;accent-color:#dfbb78;cursor:pointer}

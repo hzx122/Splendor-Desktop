@@ -1,0 +1,6 @@
+src/desktop/Table.exe
+src/payload-*.zip
+__pycache__/
+*.pyc
+.env*
+*.key
